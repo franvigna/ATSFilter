@@ -40,22 +40,22 @@ const SECTION_PATTERNS: { key: string; label: string; patterns: RegExp[] }[] = [
   {
     key: 'summary',
     label: 'Resumen / Perfil',
-    patterns: [/^\s*(resumen|perfil profesional|acerca de|sobre m[ií]|summary|profile)\s*:?\s*$/im],
+    patterns: [/^\s*(\w+\s+)?(resumen|perfil( profesional)?|acerca de|sobre m[ií]|summary|profile)\s*:?\s*$/im],
   },
   {
     key: 'experience',
     label: 'Experiencia laboral',
-    patterns: [/^\s*(experiencia( laboral)?|trayectoria profesional|work experience|experience)\s*:?\s*$/im],
+    patterns: [/^\s*(\w+\s+)?(experiencia( laboral)?|trayectoria profesional|work experience|experience)\s*:?\s*$/im],
   },
   {
     key: 'education',
     label: 'Educación / Formación',
-    patterns: [/^\s*(educaci[oó]n|formaci[oó]n( acad[eé]mica)?|education)\s*:?\s*$/im],
+    patterns: [/^\s*(\w+\s+)?(educaci[oó]n|formaci[oó]n( acad[eé]mica)?|education)\s*:?\s*$/im],
   },
   {
     key: 'skills',
     label: 'Habilidades / Competencias',
-    patterns: [/^\s*(habilidades|competencias|skills|conocimientos t[eé]cnicos)\s*:?\s*$/im],
+    patterns: [/^\s*(\w+\s+)?(habilidades|competencias|skills|conocimientos t[eé]cnicos)\s*:?\s*$/im],
   },
 ]
 
@@ -87,7 +87,7 @@ export function analyzeDocument(doc: ExtractedDocument): AnalysisResult {
   const text = doc.text.trim()
   const words = text.split(/\s+/).filter(Boolean)
   const wordCount = words.length
-  const bulletCount = countBullets(text)
+  const bulletCount = Math.max(countBullets(text), doc.listItemCount ?? 0)
   const sentenceCount = countSentences(text)
   const readability = estimateReadability(text, wordCount, sentenceCount)
 

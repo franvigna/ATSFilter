@@ -1,9 +1,11 @@
 import { useCallback, useState } from 'react'
 import { extractDocument } from './lib/extract'
 import { analyzeDocument, type AnalysisResult } from './lib/analyze'
+import { CvBuilder } from './components/CvBuilder'
 import './App.css'
 
 type Status = 'idle' | 'loading' | 'error' | 'done'
+type Mode = 'check' | 'build'
 
 function ScoreRing({ score }: { score: number }) {
   const color = score >= 75 ? '#2ecc71' : score >= 50 ? '#f5a623' : '#e74c3c'
@@ -20,6 +22,7 @@ function StatusDot({ status }: { status: 'good' | 'warn' | 'bad' }) {
 }
 
 function App() {
+  const [mode, setMode] = useState<Mode>('check')
   const [status, setStatus] = useState<Status>('idle')
   const [fileName, setFileName] = useState('')
   const [error, setError] = useState('')
@@ -62,11 +65,22 @@ function App() {
     <div className="app">
       <header className="hero">
         <h1>ATS Check</h1>
-        <p>Subí tu CV (PDF o Word) y revisá si pasa los filtros ATS antes de postularte.</p>
+        <p>Subí tu CV (PDF o Word) y revisá si pasa los filtros ATS, o creá uno nuevo a prueba de ATS.</p>
         <p className="privacy-note">🔒 Todo se procesa localmente en tu navegador. Nada se sube a ningún servidor.</p>
       </header>
 
-      {status !== 'done' && (
+      <div className="mode-tabs">
+        <button className={mode === 'check' ? 'tab active' : 'tab'} onClick={() => setMode('check')}>
+          Verificar CV
+        </button>
+        <button className={mode === 'build' ? 'tab active' : 'tab'} onClick={() => setMode('build')}>
+          Crear CV
+        </button>
+      </div>
+
+      {mode === 'build' && <CvBuilder />}
+
+      {mode === 'check' && status !== 'done' && (
         <div
           className="dropzone"
           onDragOver={(e) => e.preventDefault()}
@@ -93,9 +107,9 @@ function App() {
         </div>
       )}
 
-      {status === 'error' && <p className="error-text">{error}</p>}
+      {mode === 'check' && status === 'error' && <p className="error-text">{error}</p>}
 
-      {status === 'done' && result && (
+      {mode === 'check' && status === 'done' && result && (
         <div className="results">
           <div className="results-header">
             <div>

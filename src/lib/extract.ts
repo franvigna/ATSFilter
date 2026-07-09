@@ -24,6 +24,7 @@ export interface ExtractedDocument {
   pages: PageLayout[]
   hasTables: boolean
   fileType: 'pdf' | 'docx'
+  listItemCount?: number
 }
 
 async function extractPdf(file: File): Promise<ExtractedDocument> {
@@ -122,11 +123,14 @@ async function extractDocx(file: File): Promise<ExtractedDocument> {
     mammoth.convertToHtml({ arrayBuffer: buffer }),
   ])
 
+  const listItemCount = (html.match(/<li[\s>]/gi) ?? []).length
+
   return {
     text,
     pages: [],
     hasTables: /<table/i.test(html),
     fileType: 'docx',
+    listItemCount,
   }
 }
 
