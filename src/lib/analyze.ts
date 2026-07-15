@@ -40,7 +40,7 @@ const SECTION_PATTERNS: { key: string; label: string; patterns: RegExp[] }[] = [
   {
     key: 'summary',
     label: 'Resumen / Perfil',
-    patterns: [/^\s*(\w+\s+)?(resumen|perfil( profesional)?|acerca de|sobre m[ií]|summary|profile)\s*:?\s*$/im],
+    patterns: [/^\s*(\w+\s+)?(resumen( profesional)?|perfil( profesional)?|acerca de|sobre m[ií]|summary|profile)\s*:?\s*$/im],
   },
   {
     key: 'experience',
